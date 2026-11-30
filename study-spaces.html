@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpot | Study Spaces</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="StudySpot Home">
+            </a>
+
+            <div class="navbar-menu">
+                <a class="navbar-item" href="index.html">Home</a>
+                <a class="navbar-item active" href="study-spaces.html" aria-current="page">Study Spaces</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Study Spaces</h1>
+        <p>Find a space that suits your schedule and study preferences.</p>
+
+        <div class="time-selection">
+            <label for="study-time">Select Time</label>
+
+            <select id="study-time">
+                <option value="8">8:00 AM</option>
+                <option value="12">12:00 PM</option>
+                <option value="4">4:00 PM</option>
+            </select>
+        </div>
+
+        <section class="study-spaces" aria-label="Campus study spaces">
+            <article class="space-card">
+                <h2>Davis Library</h2>
+
+                <div aria-live="polite">
+                    <p>Occupancy: <strong id="occupancy">Low</strong></p>
+                    <p>Noise: <strong id="noise">Quiet</strong></p>
+                </div>
+
+                <a class="space-arrow" href="davis-library.html" aria-label="View Davis Library details">&#10095;</a>
+            </article>
+
+            <article class="space-card">
+                <h2>Student Union</h2>
+                <p>Unavailable</p>
+                <p>Temporarily closed.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <img class="footer-logo" src="images/logo.png" alt="StudySpot">
+
+        <div class="contact-info">
+            <h2>Contact Info</h2>
+            <p>studyspot@service.com</p>
+            <p>Campus Student Services</p>
+        </div>
+    </footer>
+
+    <script>
+        const time = document.querySelector('#study-time');
+        const occupancy = document.querySelector('#occupancy');
+        const noise = document.querySelector('#noise');
+
+        function updateConditions() {
+            if (time.value === '8') {
+                occupancy.textContent = 'Low';
+                noise.textContent = 'Quiet';
+            } else if (time.value === '12') {
+                occupancy.textContent = 'High';
+                noise.textContent = 'Moderate';
+            } else {
+                occupancy.textContent = 'Medium';
+                noise.textContent = 'Quiet';
+            }
+        }
+
+        time.addEventListener('change', updateConditions);
+        window.addEventListener('pageshow', updateConditions);
+        updateConditions();
+    </script>
+</body>
+</html>
